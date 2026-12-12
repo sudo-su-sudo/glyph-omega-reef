@@ -14,7 +14,10 @@ export default {
     const body = await res.text();
     const etag = res.headers.get('etag') || '"gen-live"';
 
-    if (url.pathname === '/' || url.pathname.startsWith('/tx/')) {
+    if (
+      env.GITHUB_TOKEN &&
+      (url.pathname === '/' || url.pathname.startsWith('/tx/'))
+    ) {
       ctx.waitUntil(
         fetch(`https://api.github.com/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/dispatches`, {
           method: 'POST',

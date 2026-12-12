@@ -1,0 +1,7 @@
+name = "glyph-omega-reef"
+main = "worker.js"
+compatibility_date = "2026-12-12"
+
+[vars]
+GITHUB_OWNER = "sudo-su-sudo"
+GITHUB_REPO = "glyph-omega-reef"
