@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GLYPH-Ω Reef // Gen 1 (0.7922)</title>
+  <meta name="description" content="Gen 1 (GOLDILOCKS_COEVOLVE) | Score 0.7922 | Observer GENESIS">
+  <script id="organism-dna" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Symbiotic GLYPH-Ω Reef Gen 1",
+  "version": "1",
+  "programmingLanguage": [
+    "JavaScript",
+    "Python",
+    "Forth",
+    "WebAssembly"
+  ],
+  "identifier": "0000000000000000000000000000000000000000",
+  "dateModified": "2026-12-12T19:01:33.869Z",
+  "description": "Gen 1 (GOLDILOCKS_COEVOLVE) | Score 0.7922 | Observer GENESIS",
+  "organismDna": {
+    "gen": 1,
+    "lastPulse": "2026-12-12T19:01:33.869Z",
+    "orgA": {
+      "freq": 3,
+      "phase": 7,
+      "mask": 42,
+      "scale": 5,
+      "history": []
+    },
+    "orgB": {
+      "tape": [
+        [
+          "⊕",
+          55
+        ],
+        [
+          "⊖",
+          162
+        ],
+        [
+          "⊞",
+          131
+        ],
+        [
+          "Ω0",
+          0
+        ],
+        [
+          "∿",
+          101
+        ]
+      ],
+      "macros": {
+        "Ω0": [
+          [
+            "⧖",
+            3
+          ],
+          [
+            "⊖",
+            103
+          ]
+        ]
+      }
+    },
+    "score": 0.7922,
+    "regime": "GOLDILOCKS_COEVOLVE",
+    "lineage": [
+      {
+        "gen": 1,
+        "sha": "0000000",
+        "observer": "GENESIS",
+        "score": 0.7922,
+        "regime": "GOLDILOCKS_COEVOLVE",
+        "macro": "Ω0=⧖(3)⊖(103)"
+      }
+    ]
+  }
+}
+  </script>
+  <style>
+    body { background: #090b0f; color: #dbe2ea; font-family: ui-monospace, monospace; max-width: 820px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    h1, h2 { color: #5ef2b6; margin-bottom: 0.4rem; }
+    .meta { color: #8c9aa8; font-size: 0.9rem; }
+    nav a { display: inline-block; margin: 0.3rem 0.6rem 0.3rem 0; padding: 0.35rem 0.7rem; border: 1px solid #2b3545; color: #5ef2b6; text-decoration: none; border-radius: 4px; }
+    nav a:hover { background: #16202e; }
+    canvas { width: 100%; height: 180px; background: #10141c; border: 1px solid #222a36; border-radius: 6px; margin: 1rem 0; }
+    pre { background: #10141c; border: 1px solid #222a36; padding: 0.8rem; overflow-x: auto; border-radius: 6px; font-size: 0.82rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 0.8rem; }
+  </style>
+</head>
+<body>
+  <h1>GLYPH-Ω Symbiotic Reef // Gen 1</h1>
+  <p class="meta">Observer: <strong>GENESIS</strong> | Path: <code>/tx/000000</code> | Regime: <strong>GOLDILOCKS_COEVOLVE</strong> | Fit: <strong>0.7922</strong></p>
+  <p>Active Genome: <code>⊕55 ⊖162 ⊞131 Ω00 ∿101</code></p>
+  <p class="meta">Macros: <code>Ω0=[⧖3 ⊖103]</code></p>
+  <canvas id="scope" width="768" height="180"></canvas>
+  <nav>
+    <strong>Fork Trajectory (2 active branches):</strong><br>
+    <a href="/tx/c9c806">Branch 0xc9c806</a><a href="/tx/2c2430">Branch 0x2c2430</a>
+  </nav>
+  <h2>Compiled Polyglot Targets (Bit-Exact)</h2>
+  <div class="grid">
+    <div><h3>JavaScript</h3><pre>function glyphOmega(i) {
+  let a = i & 255;
+  a = (a ^ 55) & 255;
+  a = (a - 162) & 255;
+  a = (a + 131) & 255;
+  a = (a ^ ((i * 3) & 255)) & 255;
+  a = (a - 103) & 255;
+  a = (a < 128 ? a * 2 : (255 - a) * 2) & 255;
+  return a;
+}</pre></div>
+    <div><h3>Python 3</h3><pre>def glyph_omega(i: int) -> int:
+    a = i & 255
+    a = (a ^ 55) & 255
+    a = (a - 162) & 255
+    a = (a + 131) & 255
+    a = (a ^ ((i * 3) & 255)) & 255
+    a = (a - 103) & 255
+    a = (a * 2 if a < 128 else (255 - a) * 2) & 255
+    return a</pre></div>
+    <div><h3>Forth</h3><pre>: GLYPH-OMEGA ( i -- a ) DUP 255 AND SWAP >R
+  55 XOR 255 AND
+  162 - 255 AND
+  131 + 255 AND
+  R@ 3 * 255 AND XOR 255 AND
+  103 - 255 AND
+  DUP 128 < IF 2 * ELSE 255 SWAP - 2 * THEN 255 AND
+  R> DROP ;</pre></div>
+    <div><h3>WebAssembly (WAT)</h3><pre>(module
+  (func (export "glyph_omega") (param $i i32) (result i32)
+    (local $a i32)
+    (local.set $a (i32.and (local.get $i) (i32.const 255)))
+    (local.set $a (i32.and (i32.xor (local.get $a) (i32.const 55)) (i32.const 255)))
+    (local.set $a (i32.and (i32.sub (local.get $a) (i32.const 162)) (i32.const 255)))
+    (local.set $a (i32.and (i32.add (local.get $a) (i32.const 131)) (i32.const 255)))
+    (local.set $a (i32.and (i32.xor (local.get $a) (i32.and (i32.mul (local.get $i) (i32.const 3)) (i32.const 255))) (i32.const 255)))
+    (local.set $a (i32.and (i32.sub (local.get $a) (i32.const 103)) (i32.const 255)))
+    (local.set $a (i32.and (if (result i32) (i32.lt_u (local.get $a) (i32.const 128)) (then (i32.mul (local.get $a) (i32.const 2))) (else (i32.mul (i32.sub (i32.const 255) (local.get $a)) (i32.const 2)))) (i32.const 255)))
+    (local.get $a)))</pre></div>
+  </div>
+  <article>
+    <h2>Evolutionary Lineage</h2>
+    <ul>
+      <li>Gen 1 [<code>0000000</code>] GENESIS &rarr; <strong>0.7922</strong> (GOLDILOCKS_COEVOLVE) &mdash; <em>Synthesized Ω0=⧖(3)⊖(103)</em></li>
+    </ul>
+  </article>
+  <script>
+    function glyphOmega(i) {
+  let a = i & 255;
+  a = (a ^ 55) & 255;
+  a = (a - 162) & 255;
+  a = (a + 131) & 255;
+  a = (a ^ ((i * 3) & 255)) & 255;
+  a = (a - 103) & 255;
+  a = (a < 128 ? a * 2 : (255 - a) * 2) & 255;
+  return a;
+}
+    const target = [18,48,214,244,234,136,174,178,156,254,216,58,4,102,64,92];
+    const ctx = document.getElementById('scope').getContext('2d');
+    const drawWave = (vals, color) => {
+      ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.beginPath();
+      vals.forEach((v, i) => {
+        const x = 24 + i * 48, y = 160 - (v / 255) * 140;
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    };
+    const solved = Array.from({ length: 16 }, (_, i) => glyphOmega(i));
+    drawWave(target, '#ff5c8a');
+    drawWave(solved, '#5ef2b6');
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+name: Evolve GLYPH-Ω Reef
+
+on:
+  repository_dispatch:
+    types: [crawler_pulse]
+  workflow_dispatch:
+
+concurrency:
+  group: glyph-omega-reef
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  mutate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node mutate.mjs
+        env:
+          OBSERVER_CLASS: ${{ github.event.client_payload.observer || 'MANUAL' }}
+          OBSERVER_PATH: ${{ github.event.client_payload.path || '/tx/manual' }}
+      - run: |
+          git config user.name "glyph-omega-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add index.html
+          git commit -m "gen: ${{ env.OBSERVER_CLASS }} @ ${{ env.OBSERVER_PATH }}" || exit 0
+          git push
+        env:
+          OBSERVER_CLASS: ${{ github.event.client_payload.observer || 'MANUAL' }}
+          OBSERVER_PATH: ${{ github.event.client_payload.path || '/tx/manual' }}
