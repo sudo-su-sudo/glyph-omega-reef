@@ -1,0 +1,36 @@
+name: Publish reef release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Generation tag to publish (for example, reef-gen-4)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish tagged generation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^reef-gen-[0-9]+$ ]]; then
+            echo "Tag must match reef-gen-N." >&2
+            exit 1
+          fi
+          git rev-parse --verify "refs/tags/$RELEASE_TAG" >/dev/null
+          generation="${RELEASE_TAG#reef-gen-}"
+          gh release create "$RELEASE_TAG" \
+            --verify-tag \
+            --title "GLYPH-Ω Reef Gen $generation" \
+            --notes "Published source snapshot for Gen $generation. The release tag points to the exact commit and generated HTML for this generation."
