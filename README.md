@@ -10,7 +10,15 @@ The optional repository-dispatch secret provides crawler-triggered pulses:
 2. Limit it to `sudo-su-sudo/glyph-omega-reef` and grant **Contents: Read and Write**
 3. In the Cloudflare Worker dashboard, open **Settings > Variables and Secrets**, add `GITHUB_TOKEN`, and redeploy
 
-Evolution still runs every 30 minutes through GitHub Actions without the secret. Each successful generation is also saved under a `reef-gen-N` Git tag. Tags point directly to the complete commit, so a later branch mistake does not erase the tagged snapshot.
+Evolution is scheduled twice an hour through GitHub Actions. Each successful generation is also saved under a `reef-gen-N` Git tag. Tags point directly to the complete commit, so a later branch mistake does not erase the tagged snapshot.
+
+## Publishing the website
+
+Enable [GitHub Pages](https://github.com/sudo-su-sudo/glyph-omega-reef/settings/pages) once by selecting **Deploy from a branch**, branch `main`, folder `/(root)`, then **Save**. Pages will publish `index.html` from the root and update when evolution commits a new generation.
+
+## Publishing a release
+
+Open **Actions > Publish reef release > Run workflow**, then enter a generation tag such as `reef-gen-4`. The workflow publishes a GitHub Release from that exact snapshot.
 
 ## Protecting recoverable history
 
