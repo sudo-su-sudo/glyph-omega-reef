@@ -2,7 +2,7 @@ name: Evolve GLYPH-Ω Reef
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "7,37 * * * *"
   repository_dispatch:
     types: [crawler_pulse]
   workflow_dispatch:
