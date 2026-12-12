@@ -9,7 +9,7 @@ on:
 
 concurrency:
   group: glyph-omega-reef
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -23,12 +23,30 @@ jobs:
         env:
           OBSERVER_CLASS: ${{ github.event.client_payload.observer || 'MANUAL' }}
           OBSERVER_PATH: ${{ github.event.client_payload.path || '/tx/manual' }}
-      - run: |
+      - id: commit
+        run: |
           git config user.name "glyph-omega-bot"
           git config user.email "bot@users.noreply.github.com"
           git add index.html
-          git commit -m "gen: ${{ env.OBSERVER_CLASS }} @ ${{ env.OBSERVER_PATH }}" || exit 0
-          git push
+          if git diff --cached --quiet; then
+            echo "No generated changes."
+            exit 0
+          fi
+          git commit -m "gen: ${OBSERVER_CLASS} @ ${OBSERVER_PATH}"
+          git push origin HEAD:main
+          generation="$(node --input-type=module -e 'import { readFileSync } from "node:fs"; const html = readFileSync("index.html", "utf8"); const marker = "<script id=\"organism-dna\" type=\"application/ld+json\">"; const start = html.indexOf(marker); const end = html.indexOf("</script>", start); if (start < 0 || end < 0) throw new Error("Missing organism DNA"); console.log(JSON.parse(html.slice(start + marker.length, end)).organismDna.gen);')"
+          echo "generation=$generation" >> "$GITHUB_OUTPUT"
         env:
           OBSERVER_CLASS: ${{ github.event.client_payload.observer || 'MANUAL' }}
           OBSERVER_PATH: ${{ github.event.client_payload.path || '/tx/manual' }}
+      - name: Save generation recovery tag
+        if: steps.commit.outputs.generation != ''
+        env:
+          GENERATION: ${{ steps.commit.outputs.generation }}
+        run: |
+          case "$GENERATION" in
+            ''|*[!0-9]*) echo "Invalid generation: $GENERATION" >&2; exit 1 ;;
+          esac
+          tag="reef-gen-$GENERATION"
+          git tag "$tag" HEAD
+          git push origin "refs/tags/$tag"

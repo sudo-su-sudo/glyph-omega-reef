@@ -3,8 +3,10 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const BASE_OPS = ['⊕', '⊞', '⊘', '↻', '×', '⧖', '∿', '⊖'];
 const sha = process.env.GITHUB_SHA || '0000000000000000000000000000000000000000';
-const observer = process.env.OBSERVER_CLASS || 'GENESIS';
-const path = process.env.OBSERVER_PATH || '/tx/000000';
+const allowedObservers = new Set(['GENESIS', 'MANUAL', 'HUMAN', 'SEARCH_BOT', 'AI_BOT', 'AMBIENT_BOT']);
+const requestedObserver = process.env.OBSERVER_CLASS || 'GENESIS';
+const observer = allowedObservers.has(requestedObserver) ? requestedObserver : 'UNKNOWN';
+const path = (process.env.OBSERVER_PATH || '/tx/000000').slice(0, 512);
 const nowIso = new Date().toISOString();
 
 let seed = createHash('sha256').update(`${sha}:${observer}:${path}`).digest().readUInt32BE(0);
@@ -30,13 +32,37 @@ let dna = {
 if (existsSync('index.html')) {
   const raw = readFileSync('index.html', 'utf8');
   const match = raw.match(/<script id="organism-dna" type="application\/ld\+json">([\s\S]*?)<\/script>/);
-  if (match) {
-    try {
-      const parsed = JSON.parse(match[1]);
-      if (parsed.organismDna) dna = parsed.organismDna;
-    } catch {}
+  if (!match) throw new Error('index.html exists but has no organism DNA; refusing to replace existing history');
+  let parsed;
+  try {
+    parsed = JSON.parse(match[1]);
+  } catch (error) {
+    throw new Error('Could not parse organism DNA; refusing to replace existing history', { cause: error });
   }
+  const savedDna = parsed.organismDna;
+  if (
+    !savedDna ||
+    !Number.isSafeInteger(savedDna.gen) ||
+    savedDna.gen < 0 ||
+    !savedDna.orgA ||
+    !Array.isArray(savedDna.orgA.history) ||
+    !savedDna.orgB ||
+    !Array.isArray(savedDna.orgB.tape) ||
+    !savedDna.orgB.macros ||
+    !Array.isArray(savedDna.lineage)
+  ) {
+    throw new Error('Organism DNA is incomplete or invalid; refusing to replace existing history');
+  }
+  dna = savedDna;
 }
+
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+}[char]));
 
 const genTarget = (a) => Array.from({ length: 16 }, (_, i) => {
   const v = ((i * a.freq + a.phase) * a.scale) ^ a.mask;
@@ -210,9 +236,9 @@ const html = `<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <title>GLYPH-Ω Reef // Gen ${dna.gen} (${bestScore})</title>
-  <meta name="description" content="${jsonLd.description}">
+  <meta name="description" content="${escapeHtml(jsonLd.description)}">
   <script id="organism-dna" type="application/ld+json">
-${JSON.stringify(jsonLd, null, 2)}
+${JSON.stringify(jsonLd, null, 2).replace(/</g, '\\u003c')}
   </script>
   <style>
     body { background: #090b0f; color: #dbe2ea; font-family: ui-monospace, monospace; max-width: 820px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
@@ -227,7 +253,7 @@ ${JSON.stringify(jsonLd, null, 2)}
 </head>
 <body>
   <h1>GLYPH-Ω Symbiotic Reef // Gen ${dna.gen}</h1>
-  <p class="meta">Observer: <strong>${observer}</strong> | Path: <code>${path}</code> | Regime: <strong>${regime}</strong> | Fit: <strong>${bestScore}</strong></p>
+  <p class="meta">Observer: <strong>${escapeHtml(observer)}</strong> | Path: <code>${escapeHtml(path)}</code> | Regime: <strong>${escapeHtml(regime)}</strong> | Fit: <strong>${bestScore}</strong></p>
   <p>Active Genome: <code>${tapeGlyphs}</code></p>
   <p class="meta">Macros: <code>${Object.entries(dna.orgB.macros).map(([k, v]) => `${k}=[${v.map(x => x.join('')).join(' ')}]`).join(' | ') || 'None crystallized yet'}</code></p>
   <canvas id="scope" width="768" height="180"></canvas>
@@ -245,7 +271,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   <article>
     <h2>Evolutionary Lineage</h2>
     <ul>
-      ${dna.lineage.map(l => `<li>Gen ${l.gen} [<code>${l.sha}</code>] ${l.observer} &rarr; <strong>${l.score}</strong> (${l.regime})${l.macro ? ` &mdash; <em>Synthesized ${l.macro}</em>` : ''}</li>`).join('')}
+      ${dna.lineage.map(l => `<li>Gen ${l.gen} [<code>${escapeHtml(l.sha)}</code>] ${escapeHtml(l.observer)} &rarr; <strong>${l.score}</strong> (${escapeHtml(l.regime)})${l.macro ? ` &mdash; <em>Synthesized ${escapeHtml(l.macro)}</em>` : ''}</li>`).join('')}
     </ul>
   </article>
   <script>
