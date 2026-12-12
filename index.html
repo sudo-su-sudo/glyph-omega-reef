@@ -2,26 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>GLYPH-Ω Reef // Gen 2 (0.7922)</title>
-  <meta name="description" content="Gen 2 (GOLDILOCKS_COEVOLVE) | Score 0.7922 | Observer MANUAL">
+  <title>GLYPH-Ω Reef // Gen 3 (0.7941)</title>
+  <meta name="description" content="Gen 3 (GOLDILOCKS_COEVOLVE) | Score 0.7941 | Observer MANUAL">
   <script id="organism-dna" type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
-  "name": "Symbiotic GLYPH-Ω Reef Gen 2",
-  "version": "2",
+  "name": "Symbiotic GLYPH-Ω Reef Gen 3",
+  "version": "3",
   "programmingLanguage": [
     "JavaScript",
     "Python",
     "Forth",
     "WebAssembly"
   ],
-  "identifier": "4d4cc25e199ed50bc1dd329219c8adfa77aa8fc4",
-  "dateModified": "2026-12-12T19:02:03.508Z",
-  "description": "Gen 2 (GOLDILOCKS_COEVOLVE) | Score 0.7922 | Observer MANUAL",
+  "identifier": "56000eedd12264c3a23389e12b119de60baac671",
+  "dateModified": "2026-12-12T20:25:04.069Z",
+  "description": "Gen 3 (GOLDILOCKS_COEVOLVE) | Score 0.7941 | Observer MANUAL",
   "organismDna": {
-    "gen": 2,
-    "lastPulse": "2026-12-12T19:02:03.508Z",
+    "gen": 3,
+    "lastPulse": "2026-12-12T20:25:04.069Z",
     "orgA": {
       "freq": 3,
       "phase": 7,
@@ -32,20 +32,20 @@
     "orgB": {
       "tape": [
         [
-          "Ω1",
-          0
+          "⊞",
+          31
         ],
         [
-          "⊞",
-          131
+          "Ω1",
+          224
         ],
         [
           "Ω0",
-          0
+          184
         ],
         [
           "∿",
-          101
+          116
         ]
       ],
       "macros": {
@@ -71,9 +71,17 @@
         ]
       }
     },
-    "score": 0.7922,
+    "score": 0.7941,
     "regime": "GOLDILOCKS_COEVOLVE",
     "lineage": [
+      {
+        "gen": 3,
+        "sha": "56000ee",
+        "observer": "MANUAL",
+        "score": 0.7941,
+        "regime": "GOLDILOCKS_COEVOLVE",
+        "macro": null
+      },
       {
         "gen": 2,
         "sha": "4d4cc25",
@@ -106,22 +114,22 @@
   </style>
 </head>
 <body>
-  <h1>GLYPH-Ω Symbiotic Reef // Gen 2</h1>
-  <p class="meta">Observer: <strong>MANUAL</strong> | Path: <code>/tx/manual</code> | Regime: <strong>GOLDILOCKS_COEVOLVE</strong> | Fit: <strong>0.7922</strong></p>
-  <p>Active Genome: <code>Ω10 ⊞131 Ω00 ∿101</code></p>
+  <h1>GLYPH-Ω Symbiotic Reef // Gen 3</h1>
+  <p class="meta">Observer: <strong>MANUAL</strong> | Path: <code>/tx/manual</code> | Regime: <strong>GOLDILOCKS_COEVOLVE</strong> | Fit: <strong>0.7941</strong></p>
+  <p>Active Genome: <code>⊞31 Ω1224 Ω0184 ∿116</code></p>
   <p class="meta">Macros: <code>Ω0=[⧖3 ⊖103] | Ω1=[⊞37 ⊖162]</code></p>
   <canvas id="scope" width="768" height="180"></canvas>
   <nav>
-    <strong>Fork Trajectory (2 active branches):</strong><br>
-    <a href="/tx/979dbb">Branch 0x979dbb</a><a href="/tx/9d7083">Branch 0x9d7083</a>
+    <strong>Fork Trajectory (5 active branches):</strong><br>
+    <a href="/tx/f08c26">Branch 0xf08c26</a><a href="/tx/730565">Branch 0x730565</a><a href="/tx/fd34dc">Branch 0xfd34dc</a><a href="/tx/da18db">Branch 0xda18db</a><a href="/tx/24a5be">Branch 0x24a5be</a>
   </nav>
   <h2>Compiled Polyglot Targets (Bit-Exact)</h2>
   <div class="grid">
     <div><h3>JavaScript</h3><pre>function glyphOmega(i) {
   let a = i & 255;
+  a = (a + 31) & 255;
   a = (a + 37) & 255;
   a = (a - 162) & 255;
-  a = (a + 131) & 255;
   a = (a ^ ((i * 3) & 255)) & 255;
   a = (a - 103) & 255;
   a = (a < 128 ? a * 2 : (255 - a) * 2) & 255;
@@ -129,17 +137,17 @@
 }</pre></div>
     <div><h3>Python 3</h3><pre>def glyph_omega(i: int) -> int:
     a = i & 255
+    a = (a + 31) & 255
     a = (a + 37) & 255
     a = (a - 162) & 255
-    a = (a + 131) & 255
     a = (a ^ ((i * 3) & 255)) & 255
     a = (a - 103) & 255
     a = (a * 2 if a < 128 else (255 - a) * 2) & 255
     return a</pre></div>
     <div><h3>Forth</h3><pre>: GLYPH-OMEGA ( i -- a ) DUP 255 AND SWAP >R
+  31 + 255 AND
   37 + 255 AND
   162 - 255 AND
-  131 + 255 AND
   R@ 3 * 255 AND XOR 255 AND
   103 - 255 AND
   DUP 128 < IF 2 * ELSE 255 SWAP - 2 * THEN 255 AND
@@ -148,9 +156,9 @@
   (func (export "glyph_omega") (param $i i32) (result i32)
     (local $a i32)
     (local.set $a (i32.and (local.get $i) (i32.const 255)))
+    (local.set $a (i32.and (i32.add (local.get $a) (i32.const 31)) (i32.const 255)))
     (local.set $a (i32.and (i32.add (local.get $a) (i32.const 37)) (i32.const 255)))
     (local.set $a (i32.and (i32.sub (local.get $a) (i32.const 162)) (i32.const 255)))
-    (local.set $a (i32.and (i32.add (local.get $a) (i32.const 131)) (i32.const 255)))
     (local.set $a (i32.and (i32.xor (local.get $a) (i32.and (i32.mul (local.get $i) (i32.const 3)) (i32.const 255))) (i32.const 255)))
     (local.set $a (i32.and (i32.sub (local.get $a) (i32.const 103)) (i32.const 255)))
     (local.set $a (i32.and (if (result i32) (i32.lt_u (local.get $a) (i32.const 128)) (then (i32.mul (local.get $a) (i32.const 2))) (else (i32.mul (i32.sub (i32.const 255) (local.get $a)) (i32.const 2)))) (i32.const 255)))
@@ -159,15 +167,15 @@
   <article>
     <h2>Evolutionary Lineage</h2>
     <ul>
-      <li>Gen 2 [<code>4d4cc25</code>] MANUAL &rarr; <strong>0.7922</strong> (GOLDILOCKS_COEVOLVE) &mdash; <em>Synthesized Ω1=⊞(37)⊖(162)</em></li><li>Gen 1 [<code>0000000</code>] GENESIS &rarr; <strong>0.7922</strong> (GOLDILOCKS_COEVOLVE) &mdash; <em>Synthesized Ω0=⧖(3)⊖(103)</em></li>
+      <li>Gen 3 [<code>56000ee</code>] MANUAL &rarr; <strong>0.7941</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 2 [<code>4d4cc25</code>] MANUAL &rarr; <strong>0.7922</strong> (GOLDILOCKS_COEVOLVE) &mdash; <em>Synthesized Ω1=⊞(37)⊖(162)</em></li><li>Gen 1 [<code>0000000</code>] GENESIS &rarr; <strong>0.7922</strong> (GOLDILOCKS_COEVOLVE) &mdash; <em>Synthesized Ω0=⧖(3)⊖(103)</em></li>
     </ul>
   </article>
   <script>
     function glyphOmega(i) {
   let a = i & 255;
+  a = (a + 31) & 255;
   a = (a + 37) & 255;
   a = (a - 162) & 255;
-  a = (a + 131) & 255;
   a = (a ^ ((i * 3) & 255)) & 255;
   a = (a - 103) & 255;
   a = (a < 128 ? a * 2 : (255 - a) * 2) & 255;
