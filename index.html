@@ -2,26 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>GLYPH-Ω Reef // Gen 5 (0.826)</title>
-  <meta name="description" content="Gen 5 (GOLDILOCKS_COEVOLVE) | Score 0.826 | Observer MANUAL">
+  <title>GLYPH-Ω Reef // Gen 6 (0.826)</title>
+  <meta name="description" content="Gen 6 (GOLDILOCKS_COEVOLVE) | Score 0.826 | Observer MANUAL">
   <script id="organism-dna" type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
-  "name": "Symbiotic GLYPH-Ω Reef Gen 5",
-  "version": "5",
+  "name": "Symbiotic GLYPH-Ω Reef Gen 6",
+  "version": "6",
   "programmingLanguage": [
     "JavaScript",
     "Python",
     "Forth",
     "WebAssembly"
   ],
-  "identifier": "5cfbfe73037d126472fd0aeb64d3d00b4ebdf1aa",
-  "dateModified": "2026-12-13T08:52:46.265Z",
-  "description": "Gen 5 (GOLDILOCKS_COEVOLVE) | Score 0.826 | Observer MANUAL",
+  "identifier": "37431d87dc5b41081582ab4f507b9799494256cd",
+  "dateModified": "2026-12-14T00:47:23.854Z",
+  "description": "Gen 6 (GOLDILOCKS_COEVOLVE) | Score 0.826 | Observer MANUAL",
   "organismDna": {
-    "gen": 5,
-    "lastPulse": "2026-12-13T08:52:46.265Z",
+    "gen": 6,
+    "lastPulse": "2026-12-14T00:47:23.854Z",
     "orgA": {
       "freq": 3,
       "phase": 7,
@@ -33,11 +33,11 @@
       "tape": [
         [
           "⊘",
-          20
+          36
         ],
         [
-          "⊘",
-          36
+          "×",
+          225
         ],
         [
           "⊞",
@@ -49,7 +49,7 @@
         ],
         [
           "Ω0",
-          197
+          255
         ],
         [
           "Ω2",
@@ -92,6 +92,14 @@
     "score": 0.826,
     "regime": "GOLDILOCKS_COEVOLVE",
     "lineage": [
+      {
+        "gen": 6,
+        "sha": "37431d8",
+        "observer": "MANUAL",
+        "score": 0.826,
+        "regime": "GOLDILOCKS_COEVOLVE",
+        "macro": null
+      },
       {
         "gen": 5,
         "sha": "5cfbfe7",
@@ -148,21 +156,21 @@
   </style>
 </head>
 <body>
-  <h1>GLYPH-Ω Symbiotic Reef // Gen 5</h1>
+  <h1>GLYPH-Ω Symbiotic Reef // Gen 6</h1>
   <p class="meta">Observer: <strong>MANUAL</strong> | Path: <code>/tx/manual</code> | Regime: <strong>GOLDILOCKS_COEVOLVE</strong> | Fit: <strong>0.826</strong></p>
-  <p>Active Genome: <code>⊘20 ⊘36 ⊞31 Ω170 Ω0197 Ω2103</code></p>
+  <p>Active Genome: <code>⊘36 ×225 ⊞31 Ω170 Ω0255 Ω2103</code></p>
   <p class="meta">Macros: <code>Ω0=[⧖3 ⊖103] | Ω1=[⊞37 ⊖162] | Ω2=[⊞3 ∿116]</code></p>
   <canvas id="scope" width="768" height="180"></canvas>
   <nav>
     <strong>Fork Trajectory (5 active branches):</strong><br>
-    <a href="/tx/3885bc">Branch 0x3885bc</a><a href="/tx/7a7de5">Branch 0x7a7de5</a><a href="/tx/c7bc0c">Branch 0xc7bc0c</a><a href="/tx/441895">Branch 0x441895</a><a href="/tx/af6573">Branch 0xaf6573</a>
+    <a href="/tx/5bc010">Branch 0x5bc010</a><a href="/tx/300a05">Branch 0x300a05</a><a href="/tx/e9fbaf">Branch 0xe9fbaf</a><a href="/tx/060d97">Branch 0x060d97</a><a href="/tx/242834">Branch 0x242834</a>
   </nav>
   <h2>Compiled Polyglot Targets (Bit-Exact)</h2>
   <div class="grid">
     <div><h3>JavaScript</h3><pre>function glyphOmega(i) {
   let a = i & 255;
-  a = a % 22;
   a = a % 7;
+  a = (a * 1) & 255;
   a = (a + 31) & 255;
   a = (a + 37) & 255;
   a = (a - 162) & 255;
@@ -174,8 +182,8 @@
 }</pre></div>
     <div><h3>Python 3</h3><pre>def glyph_omega(i: int) -> int:
     a = i & 255
-    a = a % 22
     a = a % 7
+    a = (a * 1) & 255
     a = (a + 31) & 255
     a = (a + 37) & 255
     a = (a - 162) & 255
@@ -185,8 +193,8 @@
     a = (a * 2 if a < 128 else (255 - a) * 2) & 255
     return a</pre></div>
     <div><h3>Forth</h3><pre>: GLYPH-OMEGA ( i -- a ) DUP 255 AND SWAP >R
-  22 MOD
   7 MOD
+  1 * 255 AND
   31 + 255 AND
   37 + 255 AND
   162 - 255 AND
@@ -199,8 +207,8 @@
   (func (export "glyph_omega") (param $i i32) (result i32)
     (local $a i32)
     (local.set $a (i32.and (local.get $i) (i32.const 255)))
-    (local.set $a (i32.rem_u (local.get $a) (i32.const 22)))
     (local.set $a (i32.rem_u (local.get $a) (i32.const 7)))
+    (local.set $a (i32.and (i32.mul (local.get $a) (i32.const 1)) (i32.const 255)))
     (local.set $a (i32.and (i32.add (local.get $a) (i32.const 31)) (i32.const 255)))
     (local.set $a (i32.and (i32.add (local.get $a) (i32.const 37)) (i32.const 255)))
     (local.set $a (i32.and (i32.sub (local.get $a) (i32.const 162)) (i32.const 255)))
@@ -213,14 +221,14 @@
   <article>
     <h2>Evolutionary Lineage</h2>
     <ul>
-      <li>Gen 5 [<code>5cfbfe7</code>] MANUAL &rarr; <strong>0.826</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 4 [<code>450101b</code>] MANUAL &rarr; <strong>0.826</strong> (GOLDILOCKS_COEVOLVE) &mdash; <em>Synthesized Ω2=⊞(3)∿(116)</em></li><li>Gen 3 [<code>56000ee</code>] MANUAL &rarr; <strong>0.7941</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 2 [<code>4d4cc25</code>] MANUAL &rarr; <strong>0.7922</strong> (GOLDILOCKS_COEVOLVE) &mdash; <em>Synthesized Ω1=⊞(37)⊖(162)</em></li><li>Gen 1 [<code>0000000</code>] GENESIS &rarr; <strong>0.7922</strong> (GOLDILOCKS_COEVOLVE) &mdash; <em>Synthesized Ω0=⧖(3)⊖(103)</em></li>
+      <li>Gen 6 [<code>37431d8</code>] MANUAL &rarr; <strong>0.826</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 5 [<code>5cfbfe7</code>] MANUAL &rarr; <strong>0.826</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 4 [<code>450101b</code>] MANUAL &rarr; <strong>0.826</strong> (GOLDILOCKS_COEVOLVE) &mdash; <em>Synthesized Ω2=⊞(3)∿(116)</em></li><li>Gen 3 [<code>56000ee</code>] MANUAL &rarr; <strong>0.7941</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 2 [<code>4d4cc25</code>] MANUAL &rarr; <strong>0.7922</strong> (GOLDILOCKS_COEVOLVE) &mdash; <em>Synthesized Ω1=⊞(37)⊖(162)</em></li><li>Gen 1 [<code>0000000</code>] GENESIS &rarr; <strong>0.7922</strong> (GOLDILOCKS_COEVOLVE) &mdash; <em>Synthesized Ω0=⧖(3)⊖(103)</em></li>
     </ul>
   </article>
   <script>
     function glyphOmega(i) {
   let a = i & 255;
-  a = a % 22;
   a = a % 7;
+  a = (a * 1) & 255;
   a = (a + 31) & 255;
   a = (a + 37) & 255;
   a = (a - 162) & 255;
