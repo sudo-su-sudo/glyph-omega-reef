@@ -4,11 +4,13 @@
 
 The deploy link signs you into Cloudflare and deploys `worker.js`. Its `GITHUB_OWNER` and `GITHUB_REPO` variables are configured automatically.
 
+Use the Cloudflare Worker URL—not the GitHub Pages URL—to send visitor pulses. Append `/health` to the Worker URL to check whether the repository variables, `GITHUB_TOKEN` secret, and source page are available. A healthy response reports `"status":"ok"`; missing configuration returns `"status":"degraded"` and names the failing check without exposing the secret. When a visit triggers GitHub, the Worker logs the dispatch result in Cloudflare Logs.
+
 The optional repository-dispatch secret provides crawler-triggered pulses:
 
 1. Create a fine-grained GitHub token at https://github.com/settings/personal-access-tokens/new
 2. Limit it to `sudo-su-sudo/glyph-omega-reef` and grant **Contents: Read and Write**
-3. In the Cloudflare Worker dashboard, open **Settings > Variables and Secrets**, add `GITHUB_TOKEN`, and redeploy
+3. In the Cloudflare Worker dashboard, open **Settings > Variables and Secrets**, add `GITHUB_TOKEN` as a secret, and redeploy. The token must be fine-grained, scoped to this repository, with **Contents: Read and Write** permission.
 
 Evolution is scheduled twice an hour through GitHub Actions. Each successful generation is also saved under a `reef-gen-N` Git tag. Tags point directly to the complete commit, so a later branch mistake does not erase the tagged snapshot.
 
