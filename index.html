@@ -2,26 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>GLYPH-Ω Reef // Gen 59 (0.7495)</title>
-  <meta name="description" content="Gen 59 (B_DOMINATED_BOOST_A) | Score 0.7495 | Observer MANUAL">
+  <title>GLYPH-Ω Reef // Gen 60 (0.7926)</title>
+  <meta name="description" content="Gen 60 (GOLDILOCKS_COEVOLVE) | Score 0.7926 | Observer MANUAL">
   <script id="organism-dna" type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
-  "name": "Symbiotic GLYPH-Ω Reef Gen 59",
-  "version": "59",
+  "name": "Symbiotic GLYPH-Ω Reef Gen 60",
+  "version": "60",
   "programmingLanguage": [
     "JavaScript",
     "Python",
     "Forth",
     "WebAssembly"
   ],
-  "identifier": "aafafd7aa3aebcdc58532f7c0a279adc410574d7",
-  "dateModified": "2026-12-28T01:39:43.887Z",
-  "description": "Gen 59 (B_DOMINATED_BOOST_A) | Score 0.7495 | Observer MANUAL",
+  "identifier": "7caf730a281293fbac5ebba008742152abab6827",
+  "dateModified": "2026-12-28T09:41:29.352Z",
+  "description": "Gen 60 (GOLDILOCKS_COEVOLVE) | Score 0.7926 | Observer MANUAL",
   "organismDna": {
-    "gen": 59,
-    "lastPulse": "2026-12-28T01:39:43.887Z",
+    "gen": 60,
+    "lastPulse": "2026-12-28T09:41:29.352Z",
     "orgA": {
       "freq": 8,
       "phase": 30,
@@ -39,24 +39,8 @@
     "orgB": {
       "tape": [
         [
-          "×",
-          177
-        ],
-        [
-          "⧖",
-          130
-        ],
-        [
-          "×",
-          146
-        ],
-        [
-          "Ω3",
-          230
-        ],
-        [
-          "⊘",
-          145
+          "Ω4",
+          51
         ],
         [
           "⊞",
@@ -71,8 +55,16 @@
           161
         ],
         [
+          "Ω4",
+          207
+        ],
+        [
           "Ω2",
-          35
+          212
+        ],
+        [
+          "↻",
+          240
         ],
         [
           "⊕",
@@ -132,9 +124,17 @@
         ]
       }
     },
-    "score": 0.7495,
-    "regime": "B_DOMINATED_BOOST_A",
+    "score": 0.7926,
+    "regime": "GOLDILOCKS_COEVOLVE",
     "lineage": [
+      {
+        "gen": 60,
+        "sha": "7caf730",
+        "observer": "MANUAL",
+        "score": 0.7926,
+        "regime": "GOLDILOCKS_COEVOLVE",
+        "macro": null
+      },
       {
         "gen": 59,
         "sha": "aafafd7",
@@ -222,14 +222,6 @@
         "score": 0.8348,
         "regime": "GOLDILOCKS_COEVOLVE",
         "macro": null
-      },
-      {
-        "gen": 48,
-        "sha": "fc3986a",
-        "observer": "MANUAL",
-        "score": 0.8348,
-        "regime": "GOLDILOCKS_COEVOLVE",
-        "macro": null
       }
     ]
   }
@@ -247,110 +239,105 @@
   </style>
 </head>
 <body>
-  <h1>GLYPH-Ω Symbiotic Reef // Gen 59</h1>
-  <p class="meta">Observer: <strong>MANUAL</strong> | Path: <code>/tx/manual</code> | Regime: <strong>B_DOMINATED_BOOST_A</strong> | Fit: <strong>0.7495</strong></p>
-  <p>Active Genome: <code>×177 ⧖130 ×146 Ω3230 ⊘145 ⊞229 Ω120 Ω4161 Ω235 ⊕109</code></p>
+  <h1>GLYPH-Ω Symbiotic Reef // Gen 60</h1>
+  <p class="meta">Observer: <strong>MANUAL</strong> | Path: <code>/tx/manual</code> | Regime: <strong>GOLDILOCKS_COEVOLVE</strong> | Fit: <strong>0.7926</strong></p>
+  <p>Active Genome: <code>Ω451 ⊞229 Ω120 Ω4161 Ω4207 Ω2212 ↻240 ⊕109</code></p>
   <p class="meta">Macros: <code>Ω0=[⧖3 ⊖103] | Ω1=[⊞37 ⊖162] | Ω2=[⊞3 ∿116] | Ω3=[⊘36 ⊞31] | Ω4=[⊕13 ⊞2]</code></p>
   <canvas id="scope" width="768" height="180"></canvas>
   <nav>
     <strong>Fork Trajectory (5 active branches):</strong><br>
-    <a href="/tx/42d463">Branch 0x42d463</a><a href="/tx/d39332">Branch 0xd39332</a><a href="/tx/304509">Branch 0x304509</a><a href="/tx/8ef50a">Branch 0x8ef50a</a><a href="/tx/ca7f1b">Branch 0xca7f1b</a>
+    <a href="/tx/4a510f">Branch 0x4a510f</a><a href="/tx/c26193">Branch 0xc26193</a><a href="/tx/ae95c5">Branch 0xae95c5</a><a href="/tx/7c7d5c">Branch 0x7c7d5c</a><a href="/tx/3c1407">Branch 0x3c1407</a>
   </nav>
   <h2>Compiled Polyglot Targets (Bit-Exact)</h2>
   <div class="grid">
     <div><h3>JavaScript</h3><pre>function glyphOmega(i) {
   let a = i & 255;
-  a = (a * 1) & 255;
-  a = (a ^ ((i * 131) & 255)) & 255;
-  a = (a * 3) & 255;
-  a = a % 7;
-  a = (a + 31) & 255;
-  a = a % 23;
+  a = (a ^ 13) & 255;
+  a = (a + 2) & 255;
   a = (a + 229) & 255;
   a = (a + 37) & 255;
   a = (a - 162) & 255;
   a = (a ^ 13) & 255;
   a = (a + 2) & 255;
+  a = (a ^ 13) & 255;
+  a = (a + 2) & 255;
   a = (a + 3) & 255;
   a = (a < 128 ? a * 2 : (255 - a) * 2) & 255;
+  a = ((a << 0) | (a >>> 8)) & 255;
   a = (a ^ 109) & 255;
   return a;
 }</pre></div>
     <div><h3>Python 3</h3><pre>def glyph_omega(i: int) -> int:
     a = i & 255
-    a = (a * 1) & 255
-    a = (a ^ ((i * 131) & 255)) & 255
-    a = (a * 3) & 255
-    a = a % 7
-    a = (a + 31) & 255
-    a = a % 23
+    a = (a ^ 13) & 255
+    a = (a + 2) & 255
     a = (a + 229) & 255
     a = (a + 37) & 255
     a = (a - 162) & 255
     a = (a ^ 13) & 255
     a = (a + 2) & 255
+    a = (a ^ 13) & 255
+    a = (a + 2) & 255
     a = (a + 3) & 255
     a = (a * 2 if a < 128 else (255 - a) * 2) & 255
+    a = ((a << 0) | (a >> 8)) & 255
     a = (a ^ 109) & 255
     return a</pre></div>
     <div><h3>Forth</h3><pre>: GLYPH-OMEGA ( i -- a ) DUP 255 AND SWAP >R
-  1 * 255 AND
-  R@ 131 * 255 AND XOR 255 AND
-  3 * 255 AND
-  7 MOD
-  31 + 255 AND
-  23 MOD
+  13 XOR 255 AND
+  2 + 255 AND
   229 + 255 AND
   37 + 255 AND
   162 - 255 AND
   13 XOR 255 AND
   2 + 255 AND
+  13 XOR 255 AND
+  2 + 255 AND
   3 + 255 AND
   DUP 128 < IF 2 * ELSE 255 SWAP - 2 * THEN 255 AND
+  DUP 0 LSHIFT SWAP 8 RSHIFT OR 255 AND
   109 XOR 255 AND
   R> DROP ;</pre></div>
     <div><h3>WebAssembly (WAT)</h3><pre>(module
   (func (export "glyph_omega") (param $i i32) (result i32)
     (local $a i32)
     (local.set $a (i32.and (local.get $i) (i32.const 255)))
-    (local.set $a (i32.and (i32.mul (local.get $a) (i32.const 1)) (i32.const 255)))
-    (local.set $a (i32.and (i32.xor (local.get $a) (i32.and (i32.mul (local.get $i) (i32.const 131)) (i32.const 255))) (i32.const 255)))
-    (local.set $a (i32.and (i32.mul (local.get $a) (i32.const 3)) (i32.const 255)))
-    (local.set $a (i32.rem_u (local.get $a) (i32.const 7)))
-    (local.set $a (i32.and (i32.add (local.get $a) (i32.const 31)) (i32.const 255)))
-    (local.set $a (i32.rem_u (local.get $a) (i32.const 23)))
+    (local.set $a (i32.and (i32.xor (local.get $a) (i32.const 13)) (i32.const 255)))
+    (local.set $a (i32.and (i32.add (local.get $a) (i32.const 2)) (i32.const 255)))
     (local.set $a (i32.and (i32.add (local.get $a) (i32.const 229)) (i32.const 255)))
     (local.set $a (i32.and (i32.add (local.get $a) (i32.const 37)) (i32.const 255)))
     (local.set $a (i32.and (i32.sub (local.get $a) (i32.const 162)) (i32.const 255)))
     (local.set $a (i32.and (i32.xor (local.get $a) (i32.const 13)) (i32.const 255)))
     (local.set $a (i32.and (i32.add (local.get $a) (i32.const 2)) (i32.const 255)))
+    (local.set $a (i32.and (i32.xor (local.get $a) (i32.const 13)) (i32.const 255)))
+    (local.set $a (i32.and (i32.add (local.get $a) (i32.const 2)) (i32.const 255)))
     (local.set $a (i32.and (i32.add (local.get $a) (i32.const 3)) (i32.const 255)))
     (local.set $a (i32.and (if (result i32) (i32.lt_u (local.get $a) (i32.const 128)) (then (i32.mul (local.get $a) (i32.const 2))) (else (i32.mul (i32.sub (i32.const 255) (local.get $a)) (i32.const 2)))) (i32.const 255)))
+    (local.set $a (i32.and (i32.or (i32.shl (local.get $a) (i32.const 0)) (i32.shr_u (local.get $a) (i32.const 8))) (i32.const 255)))
     (local.set $a (i32.and (i32.xor (local.get $a) (i32.const 109)) (i32.const 255)))
     (local.get $a)))</pre></div>
   </div>
   <article>
     <h2>Evolutionary Lineage</h2>
     <ul>
-      <li>Gen 59 [<code>aafafd7</code>] MANUAL &rarr; <strong>0.7495</strong> (B_DOMINATED_BOOST_A)</li><li>Gen 58 [<code>f32d0f9</code>] MANUAL &rarr; <strong>0.8642</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 57 [<code>396507b</code>] MANUAL &rarr; <strong>0.8387</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 56 [<code>4cb5812</code>] MANUAL &rarr; <strong>0.8387</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 55 [<code>6062d4f</code>] MANUAL &rarr; <strong>0.8387</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 54 [<code>5911c4d</code>] MANUAL &rarr; <strong>0.8368</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 53 [<code>51ca34d</code>] MANUAL &rarr; <strong>0.8348</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 52 [<code>642709f</code>] MANUAL &rarr; <strong>0.8348</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 51 [<code>12c4f2f</code>] MANUAL &rarr; <strong>0.8348</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 50 [<code>2a667e8</code>] MANUAL &rarr; <strong>0.8348</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 49 [<code>30f2e29</code>] MANUAL &rarr; <strong>0.8348</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 48 [<code>fc3986a</code>] MANUAL &rarr; <strong>0.8348</strong> (GOLDILOCKS_COEVOLVE)</li>
+      <li>Gen 60 [<code>7caf730</code>] MANUAL &rarr; <strong>0.7926</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 59 [<code>aafafd7</code>] MANUAL &rarr; <strong>0.7495</strong> (B_DOMINATED_BOOST_A)</li><li>Gen 58 [<code>f32d0f9</code>] MANUAL &rarr; <strong>0.8642</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 57 [<code>396507b</code>] MANUAL &rarr; <strong>0.8387</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 56 [<code>4cb5812</code>] MANUAL &rarr; <strong>0.8387</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 55 [<code>6062d4f</code>] MANUAL &rarr; <strong>0.8387</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 54 [<code>5911c4d</code>] MANUAL &rarr; <strong>0.8368</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 53 [<code>51ca34d</code>] MANUAL &rarr; <strong>0.8348</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 52 [<code>642709f</code>] MANUAL &rarr; <strong>0.8348</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 51 [<code>12c4f2f</code>] MANUAL &rarr; <strong>0.8348</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 50 [<code>2a667e8</code>] MANUAL &rarr; <strong>0.8348</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 49 [<code>30f2e29</code>] MANUAL &rarr; <strong>0.8348</strong> (GOLDILOCKS_COEVOLVE)</li>
     </ul>
   </article>
   <script>
     function glyphOmega(i) {
   let a = i & 255;
-  a = (a * 1) & 255;
-  a = (a ^ ((i * 131) & 255)) & 255;
-  a = (a * 3) & 255;
-  a = a % 7;
-  a = (a + 31) & 255;
-  a = a % 23;
+  a = (a ^ 13) & 255;
+  a = (a + 2) & 255;
   a = (a + 229) & 255;
   a = (a + 37) & 255;
   a = (a - 162) & 255;
   a = (a ^ 13) & 255;
   a = (a + 2) & 255;
+  a = (a ^ 13) & 255;
+  a = (a + 2) & 255;
   a = (a + 3) & 255;
   a = (a < 128 ? a * 2 : (255 - a) * 2) & 255;
+  a = ((a << 0) | (a >>> 8)) & 255;
   a = (a ^ 109) & 255;
   return a;
 }
