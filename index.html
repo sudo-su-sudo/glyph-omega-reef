@@ -2,26 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>GLYPH-Ω Reef // Gen 76 (0.8382)</title>
-  <meta name="description" content="Gen 76 (GOLDILOCKS_COEVOLVE) | Score 0.8382 | Observer MANUAL">
+  <title>GLYPH-Ω Reef // Gen 77 (0.8382)</title>
+  <meta name="description" content="Gen 77 (GOLDILOCKS_COEVOLVE) | Score 0.8382 | Observer MANUAL">
   <script id="organism-dna" type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
-  "name": "Symbiotic GLYPH-Ω Reef Gen 76",
-  "version": "76",
+  "name": "Symbiotic GLYPH-Ω Reef Gen 77",
+  "version": "77",
   "programmingLanguage": [
     "JavaScript",
     "Python",
     "Forth",
     "WebAssembly"
   ],
-  "identifier": "3c043e1aa933e40fe26a119b1a755439a1711807",
-  "dateModified": "2027-01-02T02:54:08.912Z",
-  "description": "Gen 76 (GOLDILOCKS_COEVOLVE) | Score 0.8382 | Observer MANUAL",
+  "identifier": "02b7b499ae25e71655250cae15a5be21532bcd6e",
+  "dateModified": "2027-01-02T10:11:56.100Z",
+  "description": "Gen 77 (GOLDILOCKS_COEVOLVE) | Score 0.8382 | Observer MANUAL",
   "organismDna": {
-    "gen": 76,
-    "lastPulse": "2027-01-02T02:54:08.912Z",
+    "gen": 77,
+    "lastPulse": "2027-01-02T10:11:56.100Z",
     "orgA": {
       "freq": 8,
       "phase": 30,
@@ -53,10 +53,6 @@
         [
           "⊘",
           30
-        ],
-        [
-          "↻",
-          152
         ],
         [
           "Ω1",
@@ -139,6 +135,14 @@
     "score": 0.8382,
     "regime": "GOLDILOCKS_COEVOLVE",
     "lineage": [
+      {
+        "gen": 77,
+        "sha": "02b7b49",
+        "observer": "MANUAL",
+        "score": 0.8382,
+        "regime": "GOLDILOCKS_COEVOLVE",
+        "macro": null
+      },
       {
         "gen": 76,
         "sha": "3c043e1",
@@ -226,14 +230,6 @@
         "score": 0.8382,
         "regime": "GOLDILOCKS_COEVOLVE",
         "macro": null
-      },
-      {
-        "gen": 65,
-        "sha": "6e7a888",
-        "observer": "MANUAL",
-        "score": 0.8382,
-        "regime": "GOLDILOCKS_COEVOLVE",
-        "macro": null
       }
     ]
   }
@@ -251,14 +247,14 @@
   </style>
 </head>
 <body>
-  <h1>GLYPH-Ω Symbiotic Reef // Gen 76</h1>
+  <h1>GLYPH-Ω Symbiotic Reef // Gen 77</h1>
   <p class="meta">Observer: <strong>MANUAL</strong> | Path: <code>/tx/manual</code> | Regime: <strong>GOLDILOCKS_COEVOLVE</strong> | Fit: <strong>0.8382</strong></p>
-  <p>Active Genome: <code>Ω4146 ⊘46 Ω4170 ⊘30 ↻152 Ω1152 Ω4236 Ω4230 Ω2171 Ω4136 ⊕109</code></p>
+  <p>Active Genome: <code>Ω4146 ⊘46 Ω4170 ⊘30 Ω1152 Ω4236 Ω4230 Ω2171 Ω4136 ⊕109</code></p>
   <p class="meta">Macros: <code>Ω0=[⧖3 ⊖103] | Ω1=[⊞37 ⊖162] | Ω2=[⊞3 ∿116] | Ω3=[⊘36 ⊞31] | Ω4=[⊕13 ⊞2]</code></p>
   <canvas id="scope" width="768" height="180"></canvas>
   <nav>
     <strong>Fork Trajectory (5 active branches):</strong><br>
-    <a href="/tx/de0801">Branch 0xde0801</a><a href="/tx/ab32fe">Branch 0xab32fe</a><a href="/tx/ad2aac">Branch 0xad2aac</a><a href="/tx/b5c340">Branch 0xb5c340</a><a href="/tx/226df4">Branch 0x226df4</a>
+    <a href="/tx/580b76">Branch 0x580b76</a><a href="/tx/04952e">Branch 0x04952e</a><a href="/tx/91d13a">Branch 0x91d13a</a><a href="/tx/e25dc9">Branch 0xe25dc9</a><a href="/tx/532c22">Branch 0x532c22</a>
   </nav>
   <h2>Compiled Polyglot Targets (Bit-Exact)</h2>
   <div class="grid">
@@ -270,7 +266,6 @@
   a = (a ^ 13) & 255;
   a = (a + 2) & 255;
   a = a % 32;
-  a = ((a << 0) | (a >>> 8)) & 255;
   a = (a + 37) & 255;
   a = (a - 162) & 255;
   a = (a ^ 13) & 255;
@@ -292,7 +287,6 @@
     a = (a ^ 13) & 255
     a = (a + 2) & 255
     a = a % 32
-    a = ((a << 0) | (a >> 8)) & 255
     a = (a + 37) & 255
     a = (a - 162) & 255
     a = (a ^ 13) & 255
@@ -312,7 +306,6 @@
   13 XOR 255 AND
   2 + 255 AND
   32 MOD
-  DUP 0 LSHIFT SWAP 8 RSHIFT OR 255 AND
   37 + 255 AND
   162 - 255 AND
   13 XOR 255 AND
@@ -335,7 +328,6 @@
     (local.set $a (i32.and (i32.xor (local.get $a) (i32.const 13)) (i32.const 255)))
     (local.set $a (i32.and (i32.add (local.get $a) (i32.const 2)) (i32.const 255)))
     (local.set $a (i32.rem_u (local.get $a) (i32.const 32)))
-    (local.set $a (i32.and (i32.or (i32.shl (local.get $a) (i32.const 0)) (i32.shr_u (local.get $a) (i32.const 8))) (i32.const 255)))
     (local.set $a (i32.and (i32.add (local.get $a) (i32.const 37)) (i32.const 255)))
     (local.set $a (i32.and (i32.sub (local.get $a) (i32.const 162)) (i32.const 255)))
     (local.set $a (i32.and (i32.xor (local.get $a) (i32.const 13)) (i32.const 255)))
@@ -352,7 +344,7 @@
   <article>
     <h2>Evolutionary Lineage</h2>
     <ul>
-      <li>Gen 76 [<code>3c043e1</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 75 [<code>a7dcda8</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 74 [<code>0fd1247</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 73 [<code>06050b1</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 72 [<code>c34c2ae</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 71 [<code>0be9f0d</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 70 [<code>9b2f7a7</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 69 [<code>58dadcc</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 68 [<code>f8d9620</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 67 [<code>8342aef</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 66 [<code>11ba35a</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 65 [<code>6e7a888</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li>
+      <li>Gen 77 [<code>02b7b49</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 76 [<code>3c043e1</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 75 [<code>a7dcda8</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 74 [<code>0fd1247</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 73 [<code>06050b1</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 72 [<code>c34c2ae</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 71 [<code>0be9f0d</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 70 [<code>9b2f7a7</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 69 [<code>58dadcc</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 68 [<code>f8d9620</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 67 [<code>8342aef</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li><li>Gen 66 [<code>11ba35a</code>] MANUAL &rarr; <strong>0.8382</strong> (GOLDILOCKS_COEVOLVE)</li>
     </ul>
   </article>
   <script>
@@ -364,7 +356,6 @@
   a = (a ^ 13) & 255;
   a = (a + 2) & 255;
   a = a % 32;
-  a = ((a << 0) | (a >>> 8)) & 255;
   a = (a + 37) & 255;
   a = (a - 162) & 255;
   a = (a ^ 13) & 255;
